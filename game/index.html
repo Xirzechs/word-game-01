@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Chain Rush — chain words, beat the clock</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">WORD CHAIN <span>RUSH</span></div>
+    <div class="hud-stat"><label>TIME</label><strong id="time">90</strong></div>
+    <div class="hud-stat"><label>SCORE</label><strong id="score">0</strong></div>
+    <div class="hud-stat"><label>STREAK</label><strong id="streak">×1</strong></div>
+    <div class="hud-stat"><label>LEVEL</label><strong id="level">1</strong></div>
+    <div class="hud-stat"><label>LIVES</label><strong id="lives">●●●</strong></div>
+  </header>
+
+  <main id="stage">
+    <section id="screen-title" class="screen">
+      <h1>WORD CHAIN <span>RUSH</span></h1>
+      <p class="tagline">Every word must start with the last letter of the word before it.
+        Build the longest chain you can before the clock runs out.</p>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Chain rule:</b> your word must START with the last letter of the previous word.
+            First word starts with the seed letter shown.</li>
+          <li><b>Rack:</b> the letters after the first must come from your 7 letter tiles.
+            Used tiles are replaced after every word you bank.</li>
+          <li><b>Score:</b> each word earns 10 points per letter, times your streak multiplier.
+            Long words (7+ letters) earn a +50 bonus; using all 7 tiles earns +100.</li>
+          <li><b>Lives:</b> a wrong word costs a life and breaks your streak. 3 lives, 90 seconds.
+            Every 5 words you level up and gain +10 seconds.</li>
+        </ol>
+        <p class="controls"><b>Controls:</b> type letters on your keyboard, or click the tiles.
+          <b>Enter</b> banks the word &nbsp;·&nbsp; <b>Backspace</b> deletes a letter &nbsp;·&nbsp;
+          <b>Shuffle</b> re-deals your rack once per word.</p>
+        <p class="example">Example chain: <b>SUN</b> → <b>NEST</b> → <b>TREE</b> → <b>EAGLE</b> → <b>EMBER</b></p>
+      </div>
+      <button id="btn-start" class="big-btn">START CHAIN</button>
+      <p class="best-line">Best chain: <span id="best-title">—</span></p>
+    </section>
+
+    <section id="screen-play" class="screen hidden">
+      <div id="chain-bar">
+        <span class="chain-label">CHAIN</span>
+        <span id="chain-words"></span>
+        <span id="next-letter" class="next-letter" title="Your next word must start with this letter">S</span>
+      </div>
+      <div id="current-word" aria-live="polite"><span class="placeholder">type a word…</span></div>
+      <div id="feedback" aria-live="polite"></div>
+      <div id="rack"></div>
+      <div id="actions">
+        <button id="btn-submit" class="action-btn primary">BANK WORD ⏎</button>
+        <button id="btn-clear" class="action-btn">CLEAR</button>
+        <button id="btn-shuffle" class="action-btn">SHUFFLE RACK</button>
+        <button id="btn-quit" class="action-btn">QUIT</button>
+      </div>
+      <p class="hint">Next word must start with <b id="hint-letter">S</b> · letters after the first come from your rack</p>
+    </section>
+
+    <section id="screen-over" class="screen hidden">
+      <h1>TIME'S UP — CHAIN OVER</h1>
+      <div id="final-stats"></div>
+      <div id="final-words"></div>
+      <button id="btn-again" class="big-btn">PLAY AGAIN</button>
+      <p class="best-line">Best chain: <span id="best-over">—</span></p>
+    </section>
+  </main>
+  <footer id="foot">WORD CHAIN RUSH · a fresh twist on wordplay: the chain letter is the whole game</footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="testout" hidden></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

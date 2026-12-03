@@ -1,0 +1,131 @@
+/* Word Chain Rush — warm paper, ink tiles, amber chain. No web fonts, no images. */
+:root {
+  --ink: #1d2340;
+  --paper: #f7f1de;
+  --panel: #fffaf0;
+  --amber: #f5a623;
+  --amber-deep: #d97f06;
+  --teal: #0f766e;
+  --teal-bright: #14b8a6;
+  --rose: #e11d48;
+  --violet: #6d28d9;
+  --tile: #ffe9b8;
+  --tile-edge: #d9a441;
+  --muted: #6b7280;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: var(--ink);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+}
+#app {
+  width: 100%; height: 100%;
+  min-height: 480px;
+  display: flex; flex-direction: column;
+  background:
+    radial-gradient(900px 300px at 15% -10%, rgba(245,166,35,.35), transparent 60%),
+    radial-gradient(700px 260px at 90% 0%, rgba(20,184,166,.30), transparent 60%),
+    var(--paper);
+}
+#hud {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 22px;
+  background: var(--ink); color: #fff;
+}
+.brand { font-weight: 900; font-size: 22px; letter-spacing: 1px; margin-right: auto; }
+.brand span { color: var(--amber); }
+.hud-stat { text-align: center; min-width: 74px; }
+.hud-stat label { display: block; font-size: 10px; letter-spacing: 2px; color: #9aa3c0; }
+.hud-stat strong { font-size: 22px; }
+#time.low { color: #fb7185; }
+#lives { color: #fb7185; letter-spacing: 2px; }
+#stage { flex: 1; position: relative; overflow: hidden; }
+.screen { position: absolute; inset: 0; padding: 14px 28px; overflow: auto; }
+.hidden { display: none !important; }
+h1 { margin: 2px 0 4px; font-size: 40px; line-height: 1; letter-spacing: 1px; }
+h1 span { color: var(--amber-deep); }
+.tagline { margin: 0 0 10px; font-size: 17px; color: #374151; max-width: 900px; }
+.howto {
+  background: var(--panel); border: 2px solid var(--amber); border-radius: 12px;
+  padding: 8px 18px 6px; max-width: 980px;
+  box-shadow: 0 4px 0 rgba(29,35,64,.15);
+}
+.howto h2 { margin: 4px 0 2px; font-size: 15px; letter-spacing: 3px; color: var(--amber-deep); }
+.howto ol { margin: 4px 0 6px; padding-left: 22px; font-size: 14.5px; line-height: 1.45; }
+.howto li { margin: 2px 0; }
+.controls { font-size: 13.5px; color: #374151; margin: 4px 0; }
+.example { font-size: 15px; margin: 4px 0 8px; }
+.example b { color: var(--teal); background: #d1fae5; padding: 1px 7px; border-radius: 6px; }
+.big-btn {
+  margin-top: 12px; font-size: 22px; font-weight: 900; letter-spacing: 2px;
+  padding: 12px 42px; border: none; border-radius: 999px; cursor: pointer;
+  color: #fff; background: linear-gradient(180deg, var(--amber), var(--amber-deep));
+  box-shadow: 0 5px 0 #92400e, 0 8px 16px rgba(0,0,0,.25);
+}
+.big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #92400e; }
+.best-line { margin-top: 10px; font-size: 14px; color: var(--muted); }
+#chain-bar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 12px;
+  padding: 8px 12px; min-height: 58px;
+}
+.chain-label { font-size: 12px; letter-spacing: 2px; color: var(--muted); font-weight: 700; }
+.chain-word {
+  background: var(--teal); color: #fff; font-weight: 800; font-size: 18px;
+  padding: 4px 10px; border-radius: 8px; letter-spacing: 1px;
+}
+.chain-word.latest { background: var(--amber-deep); }
+.chain-arrow { color: var(--amber-deep); font-weight: 900; font-size: 18px; }
+.next-letter {
+  margin-left: auto; width: 46px; height: 46px; line-height: 46px; text-align: center;
+  font-size: 30px; font-weight: 900; color: #fff; background: var(--violet);
+  border-radius: 50%; box-shadow: 0 0 0 4px #ddd6fe;
+}
+#current-word {
+  margin: 12px 0 4px; min-height: 64px; text-align: center;
+  font-size: 46px; font-weight: 900; letter-spacing: 6px; text-transform: uppercase;
+}
+#current-word .placeholder { font-size: 22px; letter-spacing: 2px; color: #9ca3af; font-weight: 400; }
+#current-word .chain-first { color: var(--violet); }
+#current-word .bad { color: var(--rose); }
+#feedback { min-height: 26px; text-align: center; font-size: 17px; font-weight: 700; }
+#feedback.good { color: var(--teal); }
+#feedback.bad { color: var(--rose); }
+#feedback.bonus { color: var(--amber-deep); }
+#rack { display: flex; justify-content: center; gap: 10px; margin: 8px 0 12px; }
+.tile {
+  width: 58px; height: 58px; line-height: 58px; text-align: center;
+  font-size: 32px; font-weight: 900; text-transform: uppercase;
+  background: linear-gradient(180deg, #fff6d8, var(--tile));
+  border: 2px solid var(--tile-edge); border-bottom-width: 5px; border-radius: 10px;
+  cursor: pointer; user-select: none;
+}
+.tile:hover { transform: translateY(-3px); }
+.tile.used { opacity: .25; cursor: default; transform: none; }
+.tile small { display: block; font-size: 10px; line-height: 0; color: var(--muted); font-weight: 400; }
+#actions { display: flex; justify-content: center; gap: 10px; }
+.action-btn {
+  font-size: 15px; font-weight: 800; padding: 10px 18px; border-radius: 999px;
+  border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer;
+}
+.action-btn.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.action-btn:disabled { opacity: .4; cursor: default; }
+.hint { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+#final-stats {
+  display: flex; gap: 14px; margin: 12px 0; flex-wrap: wrap;
+}
+.stat-card {
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 12px;
+  padding: 10px 18px; text-align: center; min-width: 130px;
+}
+.stat-card label { display: block; font-size: 11px; letter-spacing: 2px; color: var(--muted); }
+.stat-card strong { font-size: 30px; }
+#final-words { font-size: 16px; line-height: 1.7; max-width: 900px; }
+#final-words b { color: var(--teal); background: #d1fae5; padding: 1px 7px; border-radius: 6px; }
+#foot {
+  text-align: center; font-size: 12px; color: #9aa3c0; background: var(--ink);
+  padding: 6px 0; letter-spacing: 1px;
+}
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
